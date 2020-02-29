@@ -1,0 +1,11 @@
+'use strict';
+const { countRound, standings } = require('../src/round');
+const ballots = [['A', 'B'], ['A', 'B'], ['B', 'A'], ['C', 'A']];
+const first = countRound(ballots, new Set());
+check(first.tally.A === 2 && first.tally.B === 1 && first.tally.C === 1, 'first-choice tally');
+check(first.continuing === 4, 'all ballots are continuing');
+const board = standings(['A', 'B', 'C'], new Set(), first.tally);
+check(board[0].candidate === 'A' && board[0].votes === 2, 'leader is first');
+check(board[board.length - 1].votes === 1, 'trailer is last');
+const afterC = countRound(ballots, new Set(['C']));
+check(afterC.tally.A === 3, 'eliminating C transfers its ballot to A');
